@@ -1,12 +1,56 @@
 .code-editor {
   height: 100%;
   width: 100%;
-  border: 1px solid #e1e5e9;
-  border-radius: 8px;
+  /* border: 1px solid #e1e5e9; */
+  /* border-radius: 8px; */
   overflow: hidden;
 }
 
 .editor-container {
   height: 100%;
   width: 100%;
+}
+
+/* Monaco Editor 高亮行样式 */
+.monaco-editor .highlighted-line {
+  background: rgba(255, 215, 0, 0.2) !important;
+  border-left: 3px solid #ffd700 !important;
+}
+
+.monaco-editor .highlighted-line-glyph {
+  /* background: #ffd700 !important; */
+  width: 3px !important;
+}
+
+/* 自定义行号右键菜单样式 */
+.line-number-context-menu {
+  position: fixed !important;
+  background: #2d2d30 !important;
+  border: 1px solid #454545 !important;
+  border-radius: 4px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+  z-index: 1000 !important;
+  min-width: 120px !important;
+  padding: 4px 0 !important;
+  font-size: 13px !important;
+  color: #cccccc !important;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+}
+
+.line-number-context-menu .menu-item {
+  padding: 6px 12px !important;
+  cursor: pointer !important;
+  transition: background-color 0.1s !important;
+  user-select: none !important;
+}
+
+.line-number-context-menu .menu-item:hover {
+  background-color: #094771 !important;
+  color: white !important;
+}
+
+/* 高亮已选择行的行号 */
+.monaco-editor .line-numbers.highlighted-line-number {
+  color: #ffd700 !important;
+  font-weight: bold !important;
 }

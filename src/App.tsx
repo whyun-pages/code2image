@@ -4,19 +4,29 @@ import Navbar from './components/Navbar'
 import CodeEditor from './components/CodeEditor'
 import CodePreview from './components/CodePreview'
 import LanguageSelector from './components/LanguageSelector'
+// import LineHighlighter from './components/LineHighlighter'
 import './App.css'
+import MacTitleBar from './components/MacTitleBar'
 
 function App() {
-  const [code, setCode] = useState(`function hello() {
-  console.log("Hello, World!");
-  return "Welcome to Code2Image!";
+  const [code, setCode] = useState(`function demonstrateLineHighlight() {
+  // 在左侧行号区域右键点击来切换高亮
+  console.log("右键点击左侧行号试试!");
+  
+  let result = calculate();
+  if (result.isValid) {
+    return result.data; // 试试右键点击行号
+  }
+  
+  throw new Error("计算失败");
 }
 
-hello();`)
+demonstrateLineHighlight();`)
   const [language, setLanguage] = useState('javascript')
+  const [highlightedLines, setHighlightedLines] = useState<number[]>([3, 7])
 
   const handleDownload = async () => {
-    const element = document.getElementById('code-preview-area')
+    const element = document.querySelector('.image-container') as HTMLElement
     if (element) {
       try {
         const canvas = await html2canvas(element, {
@@ -42,15 +52,34 @@ hello();`)
       <div className="main-content">
         <div className="left-panel">
           <LanguageSelector value={language} onChange={setLanguage} />
+          {/* <LineHighlighter 
+            highlightedLines={highlightedLines}
+            onChange={setHighlightedLines}
+          /> */}
+          <MacTitleBar />
           <CodeEditor
             value={code}
             onChange={setCode}
             language={language}
+            highlightedLines={highlightedLines}
+            onToggleHighlight={(lineNumber) => {
+              setHighlightedLines(prev => 
+                prev.includes(lineNumber)
+                  ? prev.filter(line => line !== lineNumber)
+                  : [...prev, lineNumber].sort((a, b) => a - b)
+              );
+            }}
           />
         </div>
+        {
         <div className="right-panel">
-          <CodePreview code={code} language={language} />
+          <CodePreview 
+            code={code} 
+            language={language} 
+            highlightedLines={highlightedLines}
+          />
         </div>
+        }
       </div>
     </div>
   )

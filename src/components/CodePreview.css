@@ -47,3 +47,54 @@
   color: #e2e8f0;
   font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
 }
+
+.code-with-lines {
+  display: block !important;
+}
+
+.preview-line {
+  display: flex;
+  align-items: flex-start;
+  min-height: 21px; /* 确保空行也有高度 */
+  transition: background-color 0.2s ease;
+}
+
+.preview-line.highlighted-preview-line {
+  background: rgba(255, 215, 0, 0.15) !important;
+
+  position: relative;
+}
+
+.preview-line.highlighted-preview-line::before {
+  content: '';
+  position: absolute;
+  /* left: -1rem; */
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #ffd700;
+  border-left: 2px solid #ffd700;
+}
+
+.line-number {
+  display: inline-block;
+  min-width: 2.5rem;
+  text-align: right;
+  padding-right: 1rem;
+  color: #64748b !important;
+  user-select: none;
+  font-weight: 400;
+  background: transparent !important;
+}
+
+.line-content {
+  flex: 1;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* 确保高亮行的行号也有特殊样式 */
+.highlighted-preview-line .line-number {
+  color: #d97706 !important;
+  font-weight: 500;
+}
