@@ -60,7 +60,7 @@ const CodePreview: React.FC<CodePreviewProps> = ({ code, language, highlightedLi
       if (line.trim() && Prism.languages[prismLanguage]) {
         try {
           highlightedLine = Prism.highlight(line, Prism.languages[prismLanguage], prismLanguage);
-        } catch (error: unknown) {
+        } catch (_error: unknown) {
           // 如果高亮失败，使用原始文本
           highlightedLine = line;
         }
