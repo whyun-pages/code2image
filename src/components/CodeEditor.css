@@ -1,0 +1,12 @@
+.code-editor {
+  height: 100%;
+  width: 100%;
+  border: 1px solid #e1e5e9;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.editor-container {
+  height: 100%;
+  width: 100%;
+}
