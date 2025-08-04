@@ -8,9 +8,10 @@ interface CodeEditorProps {
   language: string;
   highlightedLines?: number[];
   onToggleHighlight?: (lineNumber: number) => void;
+  onToggleMultipleHighlight?: (lineNumbers: number[]) => void;
 }
 
-const CodeEditor: React.FC<CodeEditorProps> = ({ value, onChange, language, highlightedLines = [], onToggleHighlight }) => {
+const CodeEditor: React.FC<CodeEditorProps> = ({ value, onChange, language, highlightedLines = [], onToggleHighlight, onToggleMultipleHighlight }) => {
   const editorRef = useRef<HTMLDivElement>(null);
   const monacoEditorRef = useRef<monaco.editor.IStandaloneCodeEditor | null>(null);
 
@@ -53,6 +54,52 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ value, onChange, language, high
             }
           }
         });
+      }
+
+      // 添加编辑区域的右键菜单项
+      if (onToggleMultipleHighlight) {
+        // 注册右键菜单操作
+        monacoEditorRef.current.addAction({
+          id: 'highlight-selected-lines',
+          label: '选中高亮',
+          contextMenuGroupId: 'navigation',
+          contextMenuOrder: 1.5,
+          run: (editor) => {
+            const selection = editor.getSelection();
+            if (selection && !selection.isEmpty()) {
+              const startLine = selection.startLineNumber;
+              const endLine = selection.endLineNumber;
+              const selectedLines = Array.from({ length: endLine - startLine + 1 }, (_, i) => startLine + i);
+              const linesToAdd = selectedLines.filter(line => !highlightedLines.includes(line));
+              if (linesToAdd.length > 0) {
+                onToggleMultipleHighlight(linesToAdd);
+              }
+            }
+          },
+          precondition: 'editorHasSelection'
+        });
+
+        monacoEditorRef.current.addAction({
+          id: 'remove-highlight-selected-lines',
+          label: '取消选中高亮',
+          contextMenuGroupId: 'navigation',
+          contextMenuOrder: 1.6,
+          run: (editor) => {
+            const selection = editor.getSelection();
+            if (selection && !selection.isEmpty()) {
+              const startLine = selection.startLineNumber;
+              const endLine = selection.endLineNumber;
+              const selectedLines = Array.from({ length: endLine - startLine + 1 }, (_, i) => startLine + i);
+              const linesToRemove = selectedLines.filter(line => highlightedLines.includes(line));
+              if (linesToRemove.length > 0) {
+                onToggleMultipleHighlight(linesToRemove);
+              }
+            }
+          },
+          precondition: 'editorHasSelection'
+        });
+
+
       }
 
       // 创建行号右键菜单的函数
@@ -120,12 +167,14 @@ const CodeEditor: React.FC<CodeEditorProps> = ({ value, onChange, language, high
         }, 100);
       };
 
+
+
       return () => {
         contentDisposable.dispose();
         monacoEditorRef.current?.dispose();
       };
     }
-  }, [onToggleHighlight]);
+  }, [onToggleHighlight, onToggleMultipleHighlight, highlightedLines]);
 
   // 当语言变化时更新Monaco编辑器的语言
   useEffect(() => {

@@ -69,6 +69,19 @@ demonstrateLineHighlight();`)
                   : [...prev, lineNumber].sort((a, b) => a - b)
               );
             }}
+            onToggleMultipleHighlight={(lineNumbers) => {
+              setHighlightedLines(prev => {
+                const newSet = new Set(prev);
+                lineNumbers.forEach(line => {
+                  if (newSet.has(line)) {
+                    newSet.delete(line);
+                  } else {
+                    newSet.add(line);
+                  }
+                });
+                return Array.from(newSet).sort((a, b) => a - b);
+              });
+            }}
           />
         </div>
         {
